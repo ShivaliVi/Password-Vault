@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Password Generator + Secure Vault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Password Generator + Secure Vault</h1>
+      <div class="top-actions">
+        <button id="exportBtn">Export (encrypted)</button>
+        <button id="importBtn">Import</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="card" id="leftCard">
+        <!-- LOCKED VIEW -->
+        <div id="lockedView">
+          <div class="notice">Vault is locked. First-time? Create a master password. Otherwise unlock with your master password.</div>
+          <label>Master password</label>
+          <input id="masterInput" type="password" placeholder="Enter master password" />
+          <div class="row" style="margin-top:10px">
+            <button id="unlockBtn">Unlock / Create</button>
+            <button id="wipeBtn" class="danger">Wipe Vault</button>
+          </div>
+          <div id="lockedMsg" class="muted small" style="margin-top:8px"></div>
+        </div>
+
+        <!-- UNLOCKED VIEW -->
+        <div id="unlockedView" class="hidden">
+          <div class="row">
+            <label style="flex:1">Generate password</label>
+            <div class="muted small">Length: <span id="genLenText">16</span></div>
+          </div>
+          <input id="generated" type="text" readonly />
+          <div class="option-row">
+            <label><input type="checkbox" id="useLower" checked/> a-z</label>
+            <label><input type="checkbox" id="useUpper" checked/> A-Z</label>
+            <label><input type="checkbox" id="useNumbers" checked/> 0-9</label>
+            <label><input type="checkbox" id="useSymbols" checked/> symbols</label>
+            <label>Length:<input id="genLen" type="range" min="6" max="64" value="16"/></label>
+            <button id="genBtn">Generate</button>
+            <button id="copyGen">Copy</button>
+          </div>
+
+          <hr />
+
+          <label>Save to vault</label>
+          <input id="siteInput" type="text" placeholder="Site / App (eg. github.com)" />
+          <div class="row" style="margin-top:8px">
+            <input id="userInput" type="text" placeholder="Username / Email" />
+            <input id="passInput" type="text" placeholder="Password (or use generated)" />
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button id="saveEntry">Save</button>
+            <button id="fillGen">Use generated</button>
+          </div>
+
+          <hr />
+          <label>Vault entries</label>
+          <div class="list" id="entriesList"></div>
+        </div>
+      </div>
+
+      <div class="card" id="rightCard">
+        <div class="muted small">Status</div>
+        <div id="statusBox" style="margin-top:8px">Locked</div>
+        <hr />
+        <div class="muted small">Quick actions</div>
+        <div style="margin-top:8px" class="row">
+          <button id="logoutBtn">Lock Vault</button>
+          <button id="changeMasterBtn">Change Master</button>
+        </div>
+        <div style="margin-top:12px" class="muted small">Notes</div>
+        <p class="muted small">
+          This vault stores your credentials encrypted in your browser (localStorage).
+          The master password is never sent anywhere.
+        </p>
+      </div>
+    </div>
+
+    <footer>Client-side secure vault • Ready for Vercel deployment</footer>
+  </div>
+
+  <input type="file" id="importFile" class="hidden" />
+  <script src="app.js"></script>
+</body>
+</html>
